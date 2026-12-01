@@ -1,0 +1,71 @@
+version: "v0.4"
+project:
+  name: "A Packing Bound for Reset Words at Fixed Former-Rank"
+  description: >-
+    Formalizes the packing bound for physical reset words in an arbitrary
+    synchronizing deterministic finite automaton and its radical-word
+    consequence for the question posed by Emanuele Rodaro.
+  authors: ["Xinping Su"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Xinping Su"]
+classification:
+  arxiv: ["cs.FL", "math.CO"]
+  msc2020: ["68Q45", "68Q70", "05B40"]
+sources:
+  - title: "A Packing Bound for Reset Words at Fixed Former-Rank"
+    authors: ["Xinping Su"]
+    id: "10.5281/zenodo.24707138"
+    type: "preprint"
+    location: "https://doi.org/10.5281/zenodo.24707138"
+    relationship: "formalizes"
+  - title: "A bound for the length of the shortest reset words for semisimple synchronizing automata via the packing number"
+    authors: ["Emanuele Rodaro"]
+    id: "10.1007/s10801-018-0851-1"
+    type: "article"
+    location: "https://doi.org/10.1007/s10801-018-0851-1"
+    relationship: "background"
+    note: "Open Problem 1 is the source of the stated question."
+status:
+  scope: >-
+    Proves the floor packing bound and the augmentation-space zero-action
+    consequence, for the stated rank-gap and synchronization hypotheses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake, and local interactive proof debugging"
+      cost:
+        wall_time: "not tracked across the research"
+        spend_usd: "subscription-based"
+        hardware: "local macOS machine"
+      prompting_notes: "Formalize the physical reset word bound and independently check its Lean statement."
+  spend_usd: "subscription-based"
+  notes: "Codex assisted with proof development, the Lean formalization, and manuscript drafting."
+fidelity:
+  divergences: >-
+    A lower bound on each nonconstant word rank is enough, so the Lean statement
+    does not require that the chosen rank parameter is attained. The radical
+    word conclusion is expressed more strongly as zero action; membership
+    then follows since zero is in every Jacobson radical.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Lean kernel build and axiom reports were inspected. External mathematical review is pending."
+alignment:
+  namespace: "FormerRankPacking"
+  statements:
+    - source: "Preprint, Theorem 1 (first inequality)"
+      lean: "FormerRankPacking.reset_bound"
+      module: "Solution"
+      status: "proved"
+      note: "The statement returns an actual reset word over the original alphabet."
+    - source: "Rodaro, Open Problem 1 and the preprint Section 5"
+      lean: "FormerRankPacking.radical_word_bound"
+      module: "Solution"
+      status: "proved"
+      note: "The word has zero action on the complex augmentation space."
+acknowledgements: "Lean 4, Mathlib, and OpenAI Codex."

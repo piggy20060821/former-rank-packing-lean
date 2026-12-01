@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["FormerRankPacking.reset_bound", "FormerRankPacking.radical_word_bound"],
+  "definition_names": [
+    "FormerRankPacking.run",
+    "FormerRankPacking.rank",
+    "FormerRankPacking.packingNumber",
+    "FormerRankPacking.zeroOnAugmentation"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
